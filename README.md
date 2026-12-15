@@ -4,16 +4,16 @@
 
 Mute the bow creak before every shot, from the moment you log in, with nothing to set up.
 
-- **Mutes** the bow draw creak by default
-- **Lets you mute** any bow, crossbow or gun sound
-- **Swaps** shot sounds between weapons
+- Mutes the bow draw creak by default
+- Lets you mute any bow, crossbow or gun sound
+- Swaps shot sounds between weapons
 
 ## Why use it
 
-- **Zero setup.** The creak is gone at login.
-- **Hear before you mute.** Every sound has a speaker to preview it.
-- **Never silent.** Your shots always play one of the sounds you kept.
-- **Silenced gun.** Give your gun crossbow shots.
+- Zero setup. The creak is gone at login.
+- Hear before you mute. Every sound has a speaker to preview it.
+- Never silent. Your shots always play one of the sounds you kept.
+- Silenced gun. Give your gun crossbow shots.
 
 ## Features
 
