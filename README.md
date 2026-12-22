@@ -1,5 +1,3 @@
-<img src="https://raw.githubusercontent.com/miyankooo/CleanRangedSounds/main/.github/icon.png" width="64" height="64" alt="">
-
 # Clean Ranged Sounds
 
 Mute the bow creak before every shot, from the moment you log in, with nothing to set up.
