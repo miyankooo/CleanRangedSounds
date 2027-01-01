@@ -20,9 +20,8 @@ local TITLE_LEFT, DEFAULTS_RIGHT = 7, -36
 local TAB_HEIGHT = 32
 local TAB_ART_MIDDLE = 12
 
--- What the addon does, where it works and what stays the game's own. Two lines at most, so the tallest tab still fits.
-local INTRO = "Mutes the bow creak before each shot and any other bow, crossbow or gun sound you untick, for every"
-  .. " player and creature. Wand and spell sounds stay the game's own."
+-- One line, so the tallest tab still fits.
+local INTRO = "Mutes the bow, crossbow and gun sounds you untick, for every player and creature."
 
 -- A row is the checkbox, its label wide enough for "Classic 3", then the speaker.
 local LABEL_WIDTH = 72
@@ -79,12 +78,12 @@ local function CreateSoundButton(parent, play)
   return button
 end
 
--- An inset's border on the stone without its marble tile, as the Auction House category list
--- (Blizzard_AuctionHouseCategoriesList.xml:60). For a status box in the button bar or a block on a settings page,
--- never on the brown panel.
+-- An inset with the Auction House's dark panel over its marble, stretched as Blizzard stretches it behind its own lists.
 local function CreateInset(parent)
   local inset = CreateFrame("Frame", nil, parent, "InsetFrameTemplate")
-  inset.Bg:Hide()
+  inset.Bg:SetHorizTile(false)
+  inset.Bg:SetVertTile(false)
+  inset.Bg:SetAtlas("auctionhouse-background-index")
   return inset
 end
 
@@ -276,6 +275,7 @@ local function buildPage(parent, weapon)
     pointer:SetPoint("TOPLEFT", column * COLUMN_PITCH, 0)
     pointer:SetPoint("RIGHT")
     pointer:SetWordWrap(true)
+    pointer:SetSpacing(4)
     pointer:SetText(("A %s plays the %s's pull and shot sounds. Mute them on the %s tab."):format(weapon.key,
       game.key, game.label))
   end
@@ -301,6 +301,7 @@ local function buildPage(parent, weapon)
   note:SetPoint("TOPLEFT", 0, playsTop - ROWS_TOP - ROW - TIGHT)
   note:SetPoint("RIGHT")
   note:SetWordWrap(true)
+  note:SetSpacing(4)
   note:SetText(("Your own shots play one of the ticked shots. While those differ from the game's own, other players'"
     .. " %s fire silently."):format(table.concat(silenced, " and ")))
   return page
