@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/miyankooo/CleanRangedSounds/compare/v1.2.0...v1.3.0) (2027-01-01)
+
+
+### Features
+
+* the sounds stand on the Auction House's dark panel ([4d28edc](https://github.com/miyankooo/CleanRangedSounds/commit/4d28edca481671c29d7771a18c494126c098905a))
+
 ## [1.2.0](https://github.com/miyankooo/CleanRangedSounds/compare/v1.1.1...v1.2.0) (2026-11-13)
 
 
