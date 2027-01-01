@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/miyankooo/CleanRangedSounds/compare/v1.3.0...v1.4.0) (2027-01-01)
+
+
+### Features
+
+* the settings are pages of the game's own settings list, one for each weapon ([f354b30](https://github.com/miyankooo/CleanRangedSounds/commit/f354b30b5467b7d1fd38c78539d38adbeb964fd6))
+
 ## [1.3.0](https://github.com/miyankooo/CleanRangedSounds/compare/v1.2.0...v1.3.0) (2027-01-01)
 
 
