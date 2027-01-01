@@ -25,7 +25,7 @@ local function LoadShotNames()
 end
 
 -- The key of the bow, crossbow or gun in your ranged slot, or nil. Forever keeps them there
--- (CharacterRangedSlot in Camelot/PaperDollFrame.xml). The settings page also opens on this weapon's tab.
+-- (CharacterRangedSlot in Camelot/PaperDollFrame.xml). The settings also open on this weapon's page.
 function ns.EquippedWeapon()
   local itemID = GetInventoryItemID("player", INVSLOT_RANGED)
   if not itemID then return nil end

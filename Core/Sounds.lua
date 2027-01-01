@@ -29,7 +29,7 @@ ns.weapons = {
 ns.weaponByKey = {}
 for _, weapon in ipairs(ns.weapons) do ns.weaponByKey[weapon.key] = weapon end
 
--- One group per weapon tab and sound, with every file of the kit the game picks from at random (SoundKitEntry on
+-- One group per weapon page and sound, with every file of the kit the game picks from at random (SoundKitEntry on
 -- 70862). sets names the runs of files in order, so a row reads "Modern 4": the classic files first, then the modern
 -- sets from retail WoW. The game plays the modern bow shots only for Shoot (1272941, kit 353467); the crossbow shots
 -- (kit 268966), the modern gun shots (kit 232311) and the large gun shots (kit 273183, which the settings page calls
@@ -62,7 +62,7 @@ ns.groups = {
     weapon = "crossbow",
     label = "Shot",
     tooltip = "The snap of a crossbow firing. The game never plays it, so it sounds only on your own shots, when a"
-      .. " weapon plays Crossbow Shots.",
+      .. " weapon plays Crossbow Shots. The game plays the bow's sounds for a crossbow. Mute those on the Bow page.",
     files = { 925549, 925551, 925553, 925555, 925557, 925559 },
     sets = { { "Modern", 6 } },
     shot = true,
@@ -99,7 +99,7 @@ function ns.FileLabel(group, index)
   end
 end
 
--- The settings page reads this lazily, so it is safe that it stays empty until ADDON_LOADED.
+-- Empty until ADDON_LOADED, so modules read it at login or later.
 ns.db = {}
 
 -- What this addon has muted, per file. A file is only touched when its wanted state changes, and an
@@ -191,8 +191,8 @@ local function LoadSettings()
       end
     end
   end
-  -- Replacement is always on since the canvas page replaced the settings list, so the old switch goes.
-  db.replace = nil
+  -- Replacement is always on and the settings have no help tip, so their old keys go.
+  db.replace, db.tipSeen = nil, nil
 
   -- plays[weapon][sound]: whether your own shots with that weapon play that weapon's shot sounds, by default the ones
   -- the game plays for it. Before version 2 a crossbow's default was the crossbow shots, which the game never plays
@@ -208,20 +208,6 @@ local function LoadSettings()
     end
   end
   ns.db = db
-end
-
--- Puts one weapon's sounds back the way a fresh install has them: only the bow pull muted, and the weapon's
--- shots playing the game's own. A crossbow's change reaches the bow's shot group, so every group refreshes.
-function ns.ResetWeapon(weaponKey)
-  for _, group in ipairs(ns.groups) do
-    if group.weapon == weaponKey then
-      for _, file in ipairs(group.files) do ns.db.muted[file] = group.mutedByDefault == true end
-    end
-  end
-  for sound in pairs(ns.shotGroups) do
-    ns.db.plays[weaponKey][sound] = sound == ns.weaponByKey[weaponKey].gameShots
-  end
-  for _, group in ipairs(ns.groups) do ns.Refresh(group) end
 end
 
 EventUtil.ContinueOnAddOnLoaded(addonName, function()
